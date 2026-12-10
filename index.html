@@ -1,0 +1,115 @@
+<!--
+ * @Description: 
+ * @Autor: Houxiangrong(houxiangrong@baidu.com)
+ * @Date: 2026-11-20 17:28:22
+ * @LastEditors: Houxiangrong(houxiangrong@baidu.com)
+ * @LastEditTime: 2026-11-20 17:28:24
+-->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0c11" />
+    <title>电子琴 | 88 键大钢琴</title>
+    <meta name="description" content="浏览器里的 88 键电子琴：Web Audio 实时合成大钢琴音色，数字键 1-7 演奏 C 大调音阶，鼠标或触屏可直接弹奏全部琴键。" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141211'/%3E%3Crect x='9' y='17' width='46' height='31' rx='3' fill='%23fffaf0'/%3E%3Cg fill='%2318191d'%3E%3Crect x='17' y='17' width='6' height='20'/%3E%3Crect x='30' y='17' width='6' height='20'/%3E%3Crect x='43' y='17' width='6' height='20'/%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <main id="app">
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">🎹</span>
+                <span class="brand-copy">
+                    <strong>电子琴</strong>
+                    <small>88 KEYS · GRAND PIANO</small>
+                </span>
+            </div>
+
+            <div class="controls">
+                <div class="octave" role="group" aria-label="八度切换">
+                    <button class="round-btn" id="octave-down" type="button" aria-label="降低八度">−</button>
+                    <span class="octave-readout">
+                        <span class="octave-label">八度</span>
+                        <strong id="octave-label">C4</strong>
+                    </span>
+                    <button class="round-btn" id="octave-up" type="button" aria-label="升高八度">+</button>
+                </div>
+                <button class="ghost-btn" id="silence" type="button">全部静音</button>
+            </div>
+        </header>
+
+        <section class="stage">
+            <div class="stage-head">
+                <div class="now">
+                    <span class="now-label">正在演奏</span>
+                    <div class="now-notes" id="now-notes"></div>
+                </div>
+                <p class="stage-note">A0 – C8 · 点击或长按琴键</p>
+            </div>
+
+            <div class="piano-frame">
+                <div class="piano-scroll">
+                    <div class="piano" id="piano"></div>
+                </div>
+            </div>
+
+            <section class="score" aria-label="曲谱播放">
+                <div class="score-head">
+                    <div class="score-title">
+                        <span class="score-kicker">♪ 曲谱</span>
+                        <strong id="score-title">青花瓷</strong>
+                        <span class="score-meta" id="score-meta">正在载入…</span>
+                    </div>
+                    <div class="score-actions">
+                        <button class="play-btn" id="score-play" type="button" disabled>
+                            <span class="play-glyph" id="score-play-glyph" aria-hidden="true">▶</span>
+                            <span id="score-play-label">播放</span>
+                        </button>
+                        <label class="switch">
+                            <input type="checkbox" id="score-loop" />
+                            <span class="switch-track" aria-hidden="true"></span>
+                            <span class="switch-text">循环</span>
+                        </label>
+                        <button class="ghost-btn" id="score-edit" type="button" aria-expanded="false">编辑曲谱</button>
+                    </div>
+                </div>
+
+                <div class="score-track" aria-hidden="true">
+                    <div class="score-fill" id="score-fill"></div>
+                </div>
+
+                <div class="score-editor" id="score-editor" hidden>
+                    <textarea id="score-text" spellcheck="false" aria-label="曲谱文本"></textarea>
+                    <div class="score-editor-foot">
+                        <span class="score-status" id="score-status"></span>
+                        <button class="ghost-btn" id="score-apply" type="button">载入曲谱</button>
+                    </div>
+                </div>
+
+                <details class="score-help">
+                    <summary>简谱文本怎么写</summary>
+                    <p>
+                        <code>1</code>–<code>7</code> 音级，<code>0</code> 休止；
+                        <code>'</code> / <code>,</code> 升高 / 降低八度；
+                        <code>_</code> 时值减半（<code>5_</code> 八分音符、<code>5__</code> 十六分音符）；
+                        <code>.</code> 附点；<code>-</code> 延长一拍；<code>~</code> 连音线；
+                        <code>|</code> 小节线。开头用 <code>@key A</code>、<code>@tempo 56</code>、
+                        <code>@time 4/4</code> 声明调号、速度与拍号。
+                    </p>
+                </details>
+            </section>
+
+            <ul class="hints">
+                <li><kbd>1</kbd> – <kbd>7</kbd> C 大调音阶</li>
+                <li><kbd>←</kbd> <kbd>→</kbd> 切换八度</li>
+                
+                <li>88 个琴键全部可弹</li>
+            </ul>
+        </section>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
